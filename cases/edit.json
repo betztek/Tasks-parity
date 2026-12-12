@@ -1,0 +1,523 @@
+{
+  "cases": [
+    {
+      "id": "edit-create-blank-line",
+      "description": "Create a task on a blank line: the filter is prepended.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "Buy milk"
+        }
+      }
+    },
+    {
+      "id": "edit-create-blank-line-with-due",
+      "description": "Create a task with a due date and priority.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "Buy milk",
+          "dueDate": "2026-11-20",
+          "priority": "high"
+        }
+      }
+    },
+    {
+      "id": "edit-create-blank-set-created-date",
+      "description": "setCreatedDate on: a new task gets ➕ today.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setCreatedDate": true
+      },
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "New"
+        }
+      }
+    },
+    {
+      "id": "edit-create-from-plain-text",
+      "description": "Run the modal on a plain text line: it becomes the description.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "Call bob"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-create-from-list-item",
+      "description": "Run the modal on an indented list item: indentation and marker kept.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "  * call bob"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-create-from-checkbox-without-filter",
+      "description": "Run the modal on a checkbox without the filter: filter prepended, fields already in the line parsed.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] call bob 📅 2026-11-20"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-create-from-checkbox-without-filter-created",
+      "description": "Same, with setCreatedDate on: ➕ added because the filter is being added.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setCreatedDate": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] call bob 📅 2026-11-20"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-create-no-global-filter",
+      "description": "With no filter configured nothing is prepended.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "Plain"
+        }
+      }
+    },
+    {
+      "id": "edit-description-typed-with-filter",
+      "description": "The modal prepends the filter even when the user typed it, so it appears twice.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "#task Typed filter"
+        }
+      }
+    },
+    {
+      "id": "edit-change-due",
+      "description": "Change the due date of an existing task.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Pay rent 📅 2026-11-20"
+        ],
+        "edits": {
+          "dueDate": "2026-11-25"
+        }
+      }
+    },
+    {
+      "id": "edit-clear-due",
+      "description": "Clear the due date.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Pay rent 📅 2026-11-20 ⏳ 2026-11-18"
+        ],
+        "edits": {
+          "dueDate": ""
+        }
+      }
+    },
+    {
+      "id": "edit-add-all-dates",
+      "description": "Add start, scheduled and due.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Plan"
+        ],
+        "edits": {
+          "startDate": "2026-11-15",
+          "scheduledDate": "2026-11-16",
+          "dueDate": "2026-11-17"
+        }
+      }
+    },
+    {
+      "id": "edit-change-priority",
+      "description": "Change priority to lowest.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio ⏫"
+        ],
+        "edits": {
+          "priority": "lowest"
+        }
+      }
+    },
+    {
+      "id": "edit-remove-priority",
+      "description": "Remove the priority.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio ⏫ 📅 2026-11-20"
+        ],
+        "edits": {
+          "priority": "none"
+        }
+      }
+    },
+    {
+      "id": "edit-change-description-moves-filter-to-front",
+      "description": "Editing the description of a task whose filter is mid-text: the filter is removed and prepended.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Call #task bob 📅 2026-11-20"
+        ],
+        "edits": {
+          "description": "Call alice"
+        }
+      }
+    },
+    {
+      "id": "edit-unchanged-filter-middle",
+      "description": "Apply without changes on a task with the filter mid-text: the modal moves the filter to the front.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Call #task bob 📅 2026-11-20"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-unchanged-tags-mixed",
+      "description": "Apply without changes on a task with tags between fields.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mixed #a 📅 2026-11-20 #b"
+        ],
+        "edits": {}
+      }
+    },
+    {
+      "id": "edit-description-with-tags",
+      "description": "A new description with tags inline keeps them where typed.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Old"
+        ],
+        "edits": {
+          "description": "New #home text #errand"
+        }
+      }
+    },
+    {
+      "id": "edit-add-recurrence",
+      "description": "Add a recurrence rule, written in normalised form.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 📅 2026-11-20"
+        ],
+        "edits": {
+          "recurrenceRule": "every 2 weeks on friday"
+        }
+      }
+    },
+    {
+      "id": "edit-remove-recurrence",
+      "description": "Clear the recurrence rule.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 🔁 every day 📅 2026-11-20"
+        ],
+        "edits": {
+          "recurrenceRule": ""
+        }
+      }
+    },
+    {
+      "id": "edit-complete",
+      "description": "Complete a task in the modal: done date today.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Finish 📅 2026-11-20"
+        ],
+        "edits": {
+          "status": "x"
+        }
+      }
+    },
+    {
+      "id": "edit-complete-recurring",
+      "description": "Complete a recurring task in the modal: next occurrence created.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 🔁 every week 📅 2026-11-14"
+        ],
+        "edits": {
+          "status": "x"
+        }
+      }
+    },
+    {
+      "id": "edit-complete-with-custom-done-date",
+      "description": "Complete with a done date edited to yesterday: that date is used, and recurrence when done is based on it.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 🔁 every day when done 📅 2026-11-10"
+        ],
+        "edits": {
+          "status": "x",
+          "doneDate": "2026-11-13"
+        }
+      }
+    },
+    {
+      "id": "edit-cancel",
+      "description": "Cancel a task in the modal.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Drop it"
+        ],
+        "edits": {
+          "status": "-"
+        }
+      }
+    },
+    {
+      "id": "edit-uncomplete",
+      "description": "Set a done task back to todo: done date removed.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Undo ✅ 2026-11-14"
+        ],
+        "edits": {
+          "status": " "
+        }
+      }
+    },
+    {
+      "id": "edit-on-completion",
+      "description": "Set 🏁 delete.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Temp 📅 2026-11-20"
+        ],
+        "edits": {
+          "onCompletion": "delete"
+        }
+      }
+    },
+    {
+      "id": "edit-keeps-id-and-block-link",
+      "description": "Editing keeps 🆔 and the block link.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Keep 🆔 abc 📅 2026-11-20 ^blk"
+        ],
+        "edits": {
+          "dueDate": "2026-11-21"
+        }
+      }
+    },
+    {
+      "id": "edit-drops-unresolved-depends-on",
+      "description": "Editing a task whose ⛔ points at a task outside the vault drops it (Tasks resolves dependencies against the vault).",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Dep ⛔ zzz 📅 2026-11-20"
+        ],
+        "edits": {
+          "dueDate": "2026-11-21"
+        }
+      }
+    },
+    {
+      "id": "edit-reschedule-today",
+      "description": "Set scheduled to today (VaultMate \"schedule for today\").",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Later ⏳ 2026-11-20"
+        ],
+        "edits": {
+          "scheduledDate": "2026-11-14"
+        }
+      }
+    },
+    {
+      "id": "edit-preserves-hard-break",
+      "description": "Editing keeps a trailing hard break.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Break  "
+        ],
+        "edits": {
+          "dueDate": "2026-11-21"
+        }
+      }
+    },
+    {
+      "id": "edit-in-progress-status",
+      "description": "Set in progress via the modal.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task WIP"
+        ],
+        "edits": {
+          "status": "/"
+        }
+      }
+    }
+  ]
+}

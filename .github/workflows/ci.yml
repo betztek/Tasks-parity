@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Setup (submodule deps, node_modules symlink)
+        run: ./setup.sh
+
+      - name: Generator unit tests and config drift guard
+        run: yarn test
+
+      - name: Typecheck
+        run: yarn typecheck
+
+      - name: Goldens are up to date
+        run: yarn check-goldens
+
+  # Single required check: stays the same name if jobs are added later.
+  ci-ok:
+    if: always()
+    needs: [verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required jobs passed
+        run: test "${{ needs.verify.result }}" = "success"

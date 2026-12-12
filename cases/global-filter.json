@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "id": "parse-global-filter-positions",
+      "description": "The filter may appear anywhere; it is removed from tags but kept in the description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task At start #other",
+          "- [ ] In #task middle",
+          "- [ ] At end #task"
+        ]
+      }
+    },
+    {
+      "id": "parse-global-filter-substring",
+      "description": "The filter is matched as a substring: #tasks and #task/sub both count, and stay tags.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #tasks plural",
+          "- [ ] #task/sub nested",
+          "- [ ] no#task glued"
+        ]
+      }
+    },
+    {
+      "id": "parse-global-filter-missing",
+      "description": "A checkbox without the filter is not a task.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Buy milk 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-global-filter-in-field-area",
+      "description": "A filter tag after the fields is a trailing tag and still counts.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Buy milk 📅 2026-11-20 #task"
+        ]
+      }
+    },
+    {
+      "id": "parse-global-filter-non-tag",
+      "description": "A global filter that is not a tag (TODO) works as a plain substring.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "TODO"
+      },
+      "input": {
+        "lines": [
+          "- [ ] TODO call bob",
+          "- [ ] call bob"
+        ]
+      }
+    },
+    {
+      "id": "parse-global-filter-twice",
+      "description": "A filter that appears twice: tags exclude both.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task twice #task"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-remove-global-filter-setting",
+      "description": "removeGlobalFilter only affects rendering: the file keeps the filter.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "removeGlobalFilter": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Hidden filter 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "toggle-global-filter-missing",
+      "description": "Toggling a checkbox without the filter is a plain checkbox toggle: no done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Not a task 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "toggle-global-filter-missing-undone",
+      "description": "Untoggling a checkbox without the filter: x becomes space, nothing else changes.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] Not a task ✅ 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-global-filter-missing-unknown-status",
+      "description": "A non-task checkbox with an unknown symbol toggles to x.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] Not a task"
+        ]
+      }
+    },
+    {
+      "id": "toggle-global-filter-middle-recurring",
+      "description": "Recurring task with the filter mid-description: the next occurrence keeps it in place.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Water #task the plants 🔁 every week 📅 2026-11-14"
+        ]
+      }
+    }
+  ]
+}

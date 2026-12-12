@@ -1,0 +1,818 @@
+{
+  "cases": [
+    {
+      "id": "toggle-recurring-daily",
+      "description": "every day from the due date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Daily 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-daily-overdue",
+      "description": "every day from an old due date: next is due + 1 day, not today + 1.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Daily late 🔁 every day 📅 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-3-days",
+      "description": "every 3 days.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Three 🔁 every 3 days 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-weekly",
+      "description": "every week.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Weekly 🔁 every week 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-2-weeks",
+      "description": "every 2 weeks.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Biweekly 🔁 every 2 weeks 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-week-on-monday",
+      "description": "every week on Monday from a Saturday due date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mondays 🔁 every week on Monday 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-monday",
+      "description": "\"every Monday\" shorthand.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mondays short 🔁 every Monday 📅 2026-11-16"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-mon-wed-fri",
+      "description": "every week on Monday, Wednesday, Friday from a Wednesday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task MWF 🔁 every week on Monday, Wednesday, Friday 📅 2026-11-18"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-weekday-from-friday",
+      "description": "every weekday from a Friday: next is Monday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Weekday 🔁 every weekday 📅 2026-11-13"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-2-weekdays",
+      "description": "every 2 weekdays (rrule: weekly interval 2 on weekdays).",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Two weekdays 🔁 every 2 weekdays 📅 2026-11-13"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-monthly",
+      "description": "every month.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Monthly 🔁 every month 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-monthly-jan-31",
+      "description": "every month from Jan 31: Tasks lands on Feb 28, not March.",
+      "operation": "toggle",
+      "today": "2026-01-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Month end 🔁 every month 📅 2026-01-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-monthly-mar-31",
+      "description": "every month from Mar 31: Apr 30.",
+      "operation": "toggle",
+      "today": "2026-03-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Month end 2 🔁 every month 📅 2026-03-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-2-months-dec-31",
+      "description": "every 2 months from Dec 31: Feb 28 next year.",
+      "operation": "toggle",
+      "today": "2025-12-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Two months 🔁 every 2 months 📅 2025-12-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-on-31st",
+      "description": "every month on the 31st skips months without one.",
+      "operation": "toggle",
+      "today": "2026-01-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task 31st 🔁 every month on the 31st 📅 2026-01-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-last-day",
+      "description": "every month on the last day (Tasks writes it as \"on the last\").",
+      "operation": "toggle",
+      "today": "2026-01-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Last day 🔁 every month on the last day 📅 2026-01-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-1st-and-15th",
+      "description": "every month on the 1st and 15th from the 15th.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Twice monthly 🔁 every month on the 1st and 15th 📅 2026-11-15"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-last-friday",
+      "description": "every month on the last Friday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Last Fri 🔁 every month on the last Friday 📅 2026-11-27"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-2nd-tuesday",
+      "description": "every month on the 2nd Tuesday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task 2nd Tue 🔁 every month on the 2nd Tuesday 📅 2026-11-10"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-yearly",
+      "description": "every year.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Yearly 🔁 every year 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-yearly-feb-29",
+      "description": "every year from Feb 29 2024: Feb 28 2025.",
+      "operation": "toggle",
+      "today": "2024-02-29",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Leap 🔁 every year 📅 2024-02-29"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-monthly-feb-29-leap",
+      "description": "every month from Jan 31 in a leap year: Feb 29.",
+      "operation": "toggle",
+      "today": "2024-01-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Leap month 🔁 every month 📅 2024-01-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-year-in-march",
+      "description": "every year in March on the 2nd: Tasks rewrites the rule as \"every March\" (rrule toText drops the day).",
+      "operation": "toggle",
+      "today": "2026-03-02",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task March 🔁 every year in March on the 2nd 📅 2026-03-02"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-january",
+      "description": "every January keeps the day from the due date.",
+      "operation": "toggle",
+      "today": "2026-01-15",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Jan 🔁 every January 📅 2026-01-15"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-when-done-daily",
+      "description": "every day when done: based on today, not the due date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task When done 🔁 every day when done 📅 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-when-done-week",
+      "description": "every week when done, completed late.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Weekly when done 🔁 every week when done 📅 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-when-done-month-on-1st",
+      "description": "every month on the 1st when done.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rent 🔁 every month on the 1st when done 📅 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-scheduled-only",
+      "description": "Only a scheduled date: it is the reference date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Sched 🔁 every week ⏳ 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-start-only",
+      "description": "Only a start date: it is the reference date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Start 🔁 every week 🛫 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-all-dates-shift",
+      "description": "Start, scheduled and due keep their distance from the due date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task All 🔁 every week 🛫 2026-11-10 ⏳ 2026-11-12 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-no-dates",
+      "description": "A recurring task without dates: next occurrence has no dates.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task No dates 🔁 every week"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-keeps-created-date-off",
+      "description": "setCreatedDate off (default): the next occurrence keeps no ➕ and drops the old one.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Created ➕ 2026-11-01 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-set-created-date",
+      "description": "setCreatedDate on: the next occurrence gets ➕ today.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setCreatedDate": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Created 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-next-line",
+      "description": "recurrenceOnNextLine: the next occurrence goes below the completed task.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "recurrenceOnNextLine": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Below 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-remove-scheduled",
+      "description": "removeScheduledDateOnRecurrence: next occurrence loses ⏳ (due is reference).",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "removeScheduledDateOnRecurrence": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task No sched 🔁 every week ⏳ 2026-11-12 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-remove-scheduled-only-scheduled",
+      "description": "removeScheduledDateOnRecurrence with only ⏳: it is kept (nothing else to recur on).",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "removeScheduledDateOnRecurrence": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Only sched 🔁 every week ⏳ 2026-11-12"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-remove-scheduled-start-reference",
+      "description": "removeScheduledDateOnRecurrence with start and scheduled: start is the reference.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "removeScheduledDateOnRecurrence": true
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Start sched 🔁 every week 🛫 2026-11-10 ⏳ 2026-11-12"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-on-completion-delete",
+      "description": "🏁 delete: the completed instance is removed, only the next occurrence remains.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Delete me 🔁 every day 🏁 delete 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-on-completion-delete-non-recurring",
+      "description": "🏁 delete on a non-recurring task via the toggle command: the line becomes empty (a checkbox click removes it; see set-status-done-on-completion-delete).",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Gone 🏁 delete 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-on-completion-keep",
+      "description": "🏁 keep: both lines stay.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Keep me 🔁 every day 🏁 keep 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-drops-id-depends-blocklink",
+      "description": "The next occurrence drops 🆔, ⛔ and the block link.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Deps 🆔 abc ⛔ def 🔁 every day 📅 2026-11-14 ^blk"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-keeps-priority-tags",
+      "description": "Priority and tags carry over to the next occurrence.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio #home 🔁 every day ⏫ 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-undo",
+      "description": "Untoggling a completed recurring task creates nothing.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Rec 🔁 every day 📅 2026-11-14 ✅ 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-cancelled-to-todo",
+      "description": "Toggling a cancelled recurring task to todo creates nothing.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [-] #task Rec 🔁 every day 📅 2026-11-14 ❌ 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-invalid-rule",
+      "description": "An invalid rule is dropped, so no next occurrence.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Bad 🔁 every two days 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-for-count",
+      "description": "\"for 3 times\" (rrule count): what Tasks does with a count.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Count 🔁 every day for 3 times 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-until",
+      "description": "\"until\" with a date in words.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Until 🔁 every day until January 5, 2027 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-until-passed",
+      "description": "\"until\" a date already passed: Tasks still writes a next occurrence, with due \"Invalid date\" (upstream behaviour).",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Until past 🔁 every day until November 1, 2026 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-hour",
+      "description": "\"every hour\": next date is the next day.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Hourly 🔁 every hour 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-week-on-sunday-monday",
+      "description": "every week on Sunday and Monday from a Sunday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task SunMon 🔁 every week on Sunday and Monday 📅 2026-11-15"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-every-2-weeks-on-tuesday",
+      "description": "every 2 weeks on Tuesday from a Tuesday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Alt Tue 🔁 every 2 weeks on Tuesday 📅 2026-11-17"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-on-30th-feb",
+      "description": "every month on the 30th from Jan 30: skips February.",
+      "operation": "toggle",
+      "today": "2026-01-30",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task 30th 🔁 every month on the 30th 📅 2026-01-30"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-dst-boundary",
+      "description": "Weekly across a DST change (dates only; generated under UTC).",
+      "operation": "toggle",
+      "today": "2026-03-07",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task DST 🔁 every week 📅 2026-03-07"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-year-end",
+      "description": "every day across a year boundary.",
+      "operation": "toggle",
+      "today": "2026-12-31",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task NYE 🔁 every day 📅 2026-12-31"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-in-progress",
+      "description": "Toggling an in-progress recurring task completes it and creates the next occurrence.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task WIP 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-weekly-no-global-filter",
+      "description": "Recurring task with no global filter configured.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "input": {
+        "lines": [
+          "- [ ] Water the plants 🔁 every week 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-month-on-the-last-weekday-text",
+      "description": "every month on the last Sunday from Nov 29.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Last Sun 🔁 every month on the last Sunday 📅 2026-11-29"
+        ]
+      }
+    },
+    {
+      "id": "toggle-recurring-first-monday",
+      "description": "every month on the first Monday.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task First Mon 🔁 every month on the first Monday 📅 2026-11-02"
+        ]
+      }
+    }
+  ]
+}

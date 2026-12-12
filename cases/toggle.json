@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "id": "toggle-done-undone",
+      "description": "Toggling a done task back: status space, done date removed.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Done thing 📅 2026-11-20 ✅ 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-in-progress-to-done",
+      "description": "In progress toggles to done with a done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task Working 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "toggle-cancelled-to-todo",
+      "description": "Cancelled toggles to todo, cancelled date removed.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [-] #task Cancelled ❌ 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-unknown-status",
+      "description": "An unknown status (capital X) is TODO-type and toggles to x with a done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [X] #task capital"
+        ]
+      }
+    },
+    {
+      "id": "toggle-preserves-markers-indent-blocklink",
+      "description": "Toggle keeps indentation, list marker and block link.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "  * [ ] #task keep me 📅 2026-11-20 ^blk-1"
+        ]
+      }
+    },
+    {
+      "id": "toggle-numbered-blockquote",
+      "description": "Toggle inside a blockquote with a numbered marker.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "> 2. [ ] #task quoted"
+        ]
+      }
+    },
+    {
+      "id": "toggle-done-date-replaces-nothing-when-setting-off",
+      "description": "With setDoneDate off, toggling adds no done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setDoneDate": false
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task no date"
+        ]
+      }
+    },
+    {
+      "id": "toggle-list-item-becomes-checkbox",
+      "description": "Toggling a plain list item turns it into an empty checkbox.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- buy milk"
+        ]
+      }
+    },
+    {
+      "id": "toggle-plain-line-becomes-checkbox",
+      "description": "Toggling a plain text line turns it into an empty checkbox.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "  buy milk"
+        ]
+      }
+    },
+    {
+      "id": "toggle-hard-break-kept",
+      "description": "Toggling keeps a trailing Markdown hard break.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task with break  "
+        ]
+      }
+    },
+    {
+      "id": "toggle-tags-mixed-with-fields",
+      "description": "Toggling also normalises trailing tags and field order.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mixed #a 📅 2026-11-20 #b ⏫"
+        ]
+      }
+    },
+    {
+      "id": "toggle-existing-done-date-on-todo",
+      "description": "A todo task that already has a done date: completing replaces it with today.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task odd ✅ 2026-01-01"
+        ]
+      }
+    },
+    {
+      "id": "toggle-no-global-filter",
+      "description": "With no global filter set, any checkbox is a task.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "input": {
+        "lines": [
+          "- [ ] anything"
+        ]
+      }
+    }
+  ]
+}
