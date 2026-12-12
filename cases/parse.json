@@ -509,6 +509,20 @@
           "- [ ] #task Time after date ⏳ 2026-11-20 10:00"
         ]
       }
+    },
+    {
+      "id": "parse-emoji-field-before-dataview-text",
+      "description": "Emoji format: trailing Dataview-style text stops field parsing, so the 📅 before it is description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": ""
+      },
+      "input": {
+        "lines": [
+          "- [ ] Emoji wins 📅 2024-03-20 [priority:: highest] [repeat:: every day]"
+        ]
+      }
     }
   ]
 }
