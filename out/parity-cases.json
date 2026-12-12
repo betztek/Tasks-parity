@@ -16,7 +16,8 @@
         "removeScheduledDateOnRecurrence": false,
         "setCreatedDate": false,
         "setDoneDate": true,
-        "setCancelledDate": true
+        "setCancelledDate": true,
+        "customStatuses": []
       },
       "input": {
         "lines": [
@@ -71,7 +72,8 @@
         "removeScheduledDateOnRecurrence": false,
         "setCreatedDate": false,
         "setDoneDate": true,
-        "setCancelledDate": true
+        "setCancelledDate": true,
+        "customStatuses": []
       },
       "input": {
         "lines": [
@@ -126,7 +128,8 @@
         "removeScheduledDateOnRecurrence": false,
         "setCreatedDate": false,
         "setDoneDate": true,
-        "setCancelledDate": true
+        "setCancelledDate": true,
+        "customStatuses": []
       },
       "input": {
         "lines": [

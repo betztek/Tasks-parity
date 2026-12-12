@@ -42,11 +42,12 @@ consumers.
 |---|---|---|---|
 | `id` | yes | string | kebab-case `[a-z0-9-]`, unique across **all** files, **never reused or renamed** once committed (VaultMate's divergence list refers to it). Convention: `<operation>-<topic>-<variant>`. |
 | `description` | yes | string | What the case proves, in one or two sentences. |
-| `operation` | yes | enum | `parse` \| `serialize-roundtrip` \| `toggle` \| `set-status` (see §3). |
+| `operation` | yes | enum | `parse` \| `serialize-roundtrip` \| `toggle` \| `set-status` \| `edit` (see §3). |
 | `today` | yes | `YYYY-MM-DD` | The pinned "today" for done/cancelled/created dates and recurrence. |
 | `settings` | no | object | Overrides of Tasks settings (§2). Omitted keys use Tasks' defaults. |
-| `input.lines` | yes | string[] | Markdown lines, exactly as in a vault file. `toggle` and `set-status` take exactly one line. |
+| `input.lines` | yes | string[] | Markdown lines, exactly as in a vault file. `toggle`, `set-status` and `edit` take exactly one line. |
 | `input.newStatusSymbol` | `set-status` only | 1-char string | Target status symbol, e.g. `"x"`, `"-"`, `"/"`, `" "`. |
+| `input.edits` | `edit` only | object | Fields changed in Tasks' edit modal (§3.1). |
 | `links` | no | string[] | Related issues/PRs/docs. Informational. |
 
 Unknown settings keys are rejected (typo protection).
@@ -67,9 +68,12 @@ so a consumer never needs to know Tasks' defaults.
 | `setDoneDate` | `true` | Add ✅ today on completion. |
 | `setCancelledDate` | `true` | Add ❌ today on cancellation. |
 
-Custom statuses are not configurable yet; every case uses Tasks' default status
-registry (` `, `x`, `/`, `-`, plus Tasks' rules for unknown symbols). See PLAN.md
-open questions.
+| `customStatuses` | `[]` | Statuses added after Tasks' four defaults, each `[symbol, name, nextStatusSymbol, type]` with type `TODO` \| `DONE` \| `IN_PROGRESS` \| `CANCELLED` \| `NON_TASK` \| `ON_HOLD`. This is how Tasks' own `data.json` stores them (`statusSettings.customStatuses`). |
+
+The status registry is built the way the plugin builds it at load
+(`StatusSettings.applyToStatusRegistry`): ` ` Todo and `x` Done, then `/` In
+Progress and `-` Cancelled, then `customStatuses` in order. Unknown symbols follow
+Tasks' rules (type TODO, name `Unknown`, next `x`).
 
 ## 3. Operations
 
@@ -81,6 +85,27 @@ Each operation calls the upstream entry point a real user action goes through.
 | `serialize-roundtrip` | `Task.fromLine(...).toFileLineString()` per line; non-task lines pass through unchanged | one per input line | parse of each **input** line |
 | `toggle` | `toggleLine` from `src/Commands/ToggleDone.ts` (the *Tasks: Toggle task done* command; checkbox clicks use the same `Task.toggleWithRecurrenceInUsersOrder()`) | the resulting file lines, in file order (1 or 2) | `Task.fromLine` of each **resulting** line |
 | `set-status` | `Task.handleNewStatusWithRecurrenceInUsersOrder(status, today)` with `status = StatusRegistry.bySymbolOrCreate(newStatusSymbol)` | resulting lines in file order; input unchanged if it is not a task | the resulting Task objects |
+
+| `edit` | `taskFromLine` (src/Commands/CreateOrEditTaskParser.ts), `EditableTask.fromTask`, field edits, `EditableTask.applyEdits` (the *Tasks: Create or edit task* modal and its Apply button) | resulting lines in file order | `Task.fromLine` of each resulting line |
+
+### 3.1 `edit` fields
+
+`input.edits` holds only the fields the user changed. Omitted fields keep what the
+modal showed. All values are strings.
+
+| Key | Values |
+|---|---|
+| `description` | Text as typed in the modal, **without** the global filter (the modal hides it and prepends it on save). |
+| `status` | A status symbol, e.g. `"x"`. Applied after the other edits, so completing a recurring task creates its next occurrence. |
+| `priority` | `highest` \| `high` \| `medium` \| `none` \| `low` \| `lowest` |
+| `recurrenceRule` | Rule text as typed, e.g. `"every 2 weeks"`; `""` clears it. |
+| `onCompletion` | `""` \| `keep` \| `delete` |
+| `createdDate`, `startDate`, `scheduledDate`, `dueDate`, `doneDate`, `cancelledDate` | `YYYY-MM-DD`, or `""` to clear. |
+
+An input line that is not a task (blank, plain text, a list item) creates a new
+task, as the command does on such a line. Dependencies (`⛔`) on a task outside
+the case are dropped by Tasks on Apply, because the case has no other tasks in its
+vault; cases should not rely on `⛔` surviving an edit.
 
 Notes:
 
@@ -193,5 +218,5 @@ The last two rules keep the list honest: it can only shrink when fixes land, and
 it cannot rot.
 
 Cases whose settings VaultMate cannot express (e.g. `setCancelledDate: false`)
-have no separate outcome yet: they are listed as divergences like any other
-failure. See PLAN.md open question 10.
+have no separate outcome: they are listed as divergences like any other failure,
+which keeps the gap visible (decided 2026-12-12, see `docs/DECISIONS.md`).
