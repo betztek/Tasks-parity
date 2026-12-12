@@ -1,7 +1,6 @@
 {
   "extends": "./vendor/obsidian-tasks/tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "./vendor/obsidian-tasks/src",
     "noEmit": true,
     "types": ["vitest/globals", "node"],
     "lib": ["dom", "es2020"]

@@ -16,6 +16,8 @@ const t = (p: string) => path.resolve(TASKS_DIR, p);
 
 export default defineConfig({
     resolve: {
+        // Tasks 8.7.0+ imports its own modules as 'Task/Task' etc., via tsconfig paths.
+        tsconfigPaths: true,
         alias: {
             obsidian: t('tests/__mocks__/obsidian.ts'),
         },
@@ -23,6 +25,8 @@ export default defineConfig({
     test: {
         globals: true,
         environment: 'jsdom',
+        // Same pool as upstream (vmForks: one jsdom per worker, files isolated in VM contexts).
+        pool: 'vmForks',
         include: ['tests/**/*.test.ts', 'generator/**/*.gen.ts'],
         setupFiles: [
             t('tests/vitest.setup.ts'),

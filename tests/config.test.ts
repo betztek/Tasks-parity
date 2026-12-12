@@ -18,4 +18,11 @@ describe('vitest config mirrors upstream Tasks', () => {
         expect(ourConfig.test?.globalSetup).toEqual(abs(tasksConfig.test?.globalSetup as string));
         expect(ourConfig.test?.environment).toEqual(tasksConfig.test?.environment);
     });
+
+    it('resolves tsconfig paths and uses the same pool', () => {
+        // Tasks 8.7.0 switched src/ to non-relative imports ('Task/Task') resolved via tsconfig paths,
+        // and runs tests in a vmForks pool.
+        expect(ourConfig.resolve?.tsconfigPaths).toEqual(tasksConfig.resolve?.tsconfigPaths);
+        expect(ourConfig.test?.pool).toEqual(tasksConfig.test?.pool);
+    });
 });

@@ -4,8 +4,8 @@ Updated: 2026-12-11
 
 ## Now
 
-Generator, 3 seed cases and goldens on `main`, pinned to Tasks 8.6.0 (matches the owner's
-fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open questions:
+Generator, 3 seed cases and goldens on `main`, pinned to Tasks 8.7.0 (matches the owner's
+fork, 8.7.0-jb.1). `yarn test`: 23/23 green (2026-12-12). No CI. Phases and open questions:
 `docs/PLAN.md`.
 
 ## Next session
@@ -23,7 +23,6 @@ fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open
 - [ ] P1: `yarn check` (generate to memory, diff against committed goldens, non-zero on drift).
 - [ ] P1: `goldens-v1` baseline as a branch (sessions can't push tags); update betztek/vaultmate#4.
 - [ ] CI with a `ci-ok` job: `./setup.sh && yarn test && yarn typecheck` (+ `yarn check` once it exists).
-- [ ] Bump the pin when the fork syncs to upstream 8.7.0 (out 2026-11-25).
 
 ## Blocked
 
@@ -39,4 +38,5 @@ fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open
 
 ## Done (recent)
 
+- 2026-12-12 Pin bumped 8.6.0 -> 8.7.0; goldens unchanged except version/commit. Decisions in `docs/DECISIONS.md`.
 - 2026-12-11 CLAUDE.md aligned with dev-conventions; procedures moved to skills; this file added.
