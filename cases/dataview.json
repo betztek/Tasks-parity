@@ -125,6 +125,81 @@
           "priority": "medium"
         }
       }
+    },
+    {
+      "id": "parse-dataview-datetime-value",
+      "description": "Dataview format: a date with a time (2023-04-14T10:20:00) is not a Tasks date; it stays in the description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Timed [scheduled:: 2023-04-14T10:20:00]"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-mixed-delimiters-comma",
+      "description": "Dataview format: fields separated by a comma and mixing [] and ().",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Mixed delimiters [created:: 2024-01-10], (due:: 2024-01-12) [repeat:: every week]"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-repeated-field",
+      "description": "Dataview format: the same field twice.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Repeated due [due:: 2024-05-01] [due:: 2024-05-10]"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-invalid-last-field",
+      "description": "Dataview format: an invalid value at the end stops field parsing.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Invalid values [due:: invalid] [scheduled:: 2024-04-14] [priority:: unknown]"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-dependency-fields",
+      "description": "Dataview format: id, dependsOn and onCompletion are Tasks fields, not description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] Deps [id:: dcf64c] [dependsOn:: dcf64c,0h17ye] [onCompletion:: delete]"
+        ]
+      }
     }
   ]
 }

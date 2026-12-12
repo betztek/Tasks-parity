@@ -671,6 +671,20 @@
         ],
         "newStatusSymbol": "x"
       }
+    },
+    {
+      "id": "parse-status-capital-x",
+      "description": "[X] is not a registered status by default: an unknown status of type TODO.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": ""
+      },
+      "input": {
+        "lines": [
+          "- [X] Task with capital X"
+        ]
+      }
     }
   ]
 }
