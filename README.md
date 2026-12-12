@@ -52,9 +52,10 @@ generator uses exactly the toolchain upstream's `yarn.lock` pins (Vitest, moment
 ## Regenerate goldens
 
 ```sh
-yarn test        # generator unit tests
-yarn generate    # writes out/parity-cases.json
-git diff out/    # review: every change must be explainable
+yarn test           # generator unit tests
+yarn generate       # writes out/parity-cases.json
+git diff out/       # review: every change must be explainable
+yarn check-goldens  # fails if out/ is stale (writes nothing); CI runs it
 ```
 
 Generation runs inside Vitest because that is how Tasks code runs outside

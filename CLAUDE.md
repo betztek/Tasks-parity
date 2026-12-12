@@ -28,6 +28,7 @@ before non-trivial work.
 | `./setup.sh` | Prepare the checkout (idempotent, ~0.1 s when done) |
 | `yarn test` | Generator unit tests + config drift guard |
 | `yarn generate` | Regenerate `out/parity-cases.json` |
+| `yarn check-goldens` | Fail if `out/parity-cases.json` is stale (writes nothing). Not `yarn check`: that is a yarn builtin. |
 | `yarn typecheck` | `tsc --noEmit` over generator and tests |
 
 `yarn test` and `yarn typecheck` pass before every commit.
@@ -127,4 +128,5 @@ STATUS in the same commit.
   `createNextOccurrence` reads `window.moment()` for the created date regardless of `today`.
 - Upstream entry points: `parse` → `Task.fromLine`; `serialize-roundtrip` →
   `toFileLineString`; `toggle` → `toggleLine` (Commands/ToggleDone.ts); `set-status` →
-  `handleNewStatusWithRecurrenceInUsersOrder`.
+  `handleNewStatusWithRecurrenceInUsersOrder`; `edit` → `taskFromLine` + `EditableTask`
+  (the Create or edit task modal).

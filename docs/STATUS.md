@@ -1,12 +1,14 @@
 # Status
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Now
 
-Generator, 3 seed cases and goldens on `main`, pinned to Tasks 8.6.0 (matches the owner's
-fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open questions:
-`docs/PLAN.md`.
+Generator with 5 operations (`parse`, `serialize-roundtrip`, `toggle`, `set-status`, `edit`),
+custom statuses, 207 cases and goldens, pinned to Tasks 8.6.0. `yarn test` 38/38,
+`yarn typecheck` clean, `yarn check-goldens` up to date (2026-12-12). CI: `ci-ok` job in
+`.github/workflows/ci.yml`. Phases and open questions: `docs/PLAN.md`. Judgment calls made
+without the owner: `docs/DECISIONS.md`.
 
 ## Next session
 
@@ -19,15 +21,15 @@ fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open
 - [ ] Refresh issue #63 references: fixed upstream in Vankir/vaultmate PR #64 (released
       1.8.1). README "Why", PLAN open question 9, seed case `toggle-done-recurring-weekly-global-filter`
       description (id stays).
-- [ ] P1: ~17 more seed cases (PLAN P1 list).
-- [ ] P1: `yarn check` (generate to memory, diff against committed goldens, non-zero on drift).
-- [ ] P1: `goldens-v1` baseline as a branch (sessions can't push tags); update betztek/vaultmate#4.
-- [ ] CI with a `ci-ok` job: `./setup.sh && yarn test && yarn typecheck` (+ `yarn check` once it exists).
+- [ ] VaultMate consumes goldens by commit SHA (`test/parity/SOURCE`), no `goldens-v1` branch
+      needed (DECISIONS 2026-12-12 #6).
+- [ ] More cases as VaultMate gaps show up (P3), e.g. query-independent behaviours VaultMate adds.
 - [ ] Bump the pin when the fork syncs to upstream 8.7.0 (out 2026-11-25).
 
 ## Blocked
 
-- P2 date-dependent cases — waiting on the injectable clock (betztek/vaultmate#2).
+- (none) The injectable clock lands on VaultMate `jb` directly (VaultMate DECISIONS), so P2 is
+  no longer blocked on upstream.
 
 ## Owner
 
@@ -38,5 +40,9 @@ fork, 8.6.0-jb.2). `yarn test`: 22/22 green (2026-12-11). No CI. Phases and open
 - (none yet)
 
 ## Done (recent)
+
+- 2026-12-12 Generator: `edit` operation (Tasks' Create or edit task modal), `customStatuses`
+  setting, `yarn check-goldens`; 204 new cases (parse, serialize, global filter, statuses,
+  toggle, recurrence, edit, dataview); CI with `ci-ok`.
 
 - 2026-12-11 CLAUDE.md aligned with dev-conventions; procedures moved to skills; this file added.
