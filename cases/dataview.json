@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "id": "parse-dataview-all-fields",
+      "description": "Dataview format: every inline field parses.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task All [id:: abc] [dependsOn:: def] [priority:: high] [repeat:: every day] [onCompletion:: delete] [created:: 2026-11-01] [start:: 2026-11-02] [scheduled:: 2026-11-03] [due:: 2026-11-04] [cancelled:: 2026-11-05] [completion:: 2026-11-06]"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-parentheses",
+      "description": "Dataview format accepts (field:: value) as well as [field:: value].",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Paren (due:: 2026-11-04) (priority:: low)"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-emoji-ignored",
+      "description": "In Dataview format, emoji fields are plain description text.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Emoji 📅 2026-11-04 ⏫"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-dataview-order",
+      "description": "Dataview format: fields re-serialised in canonical order with double-space separators.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Order [due:: 2026-11-04] [priority:: high] [start:: 2026-11-02]"
+        ]
+      }
+    },
+    {
+      "id": "toggle-dataview-done",
+      "description": "Dataview format: toggling adds [completion:: today].",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Done [due:: 2026-11-14]"
+        ]
+      }
+    },
+    {
+      "id": "toggle-dataview-recurring",
+      "description": "Dataview format: recurring toggle.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec [repeat:: every week] [due:: 2026-11-14]"
+        ]
+      }
+    },
+    {
+      "id": "set-status-dataview-cancel",
+      "description": "Dataview format: cancelling adds [cancelled:: today].",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Cancel [due:: 2026-11-14]"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "edit-dataview-create",
+      "description": "Dataview format: creating a task with a due date.",
+      "operation": "edit",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "taskFormat": "dataview"
+      },
+      "input": {
+        "lines": [
+          ""
+        ],
+        "edits": {
+          "description": "New",
+          "dueDate": "2026-11-20",
+          "priority": "medium"
+        }
+      }
+    }
+  ]
+}

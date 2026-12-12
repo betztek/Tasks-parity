@@ -18,7 +18,7 @@ Exit criteria:
 - [x] Submodule at a release tag, not `main`.
 - [x] Docs describe how to regenerate goldens and how VaultMate consumes them.
 
-## P1: Generator + ~20 seed cases, goldens committed 🟡
+## P1: Generator + seed cases, goldens committed ✅
 
 Scaffold done: generator, 3 seed cases, goldens. Remaining: ~17 more cases.
 
@@ -26,12 +26,12 @@ Exit criteria:
 - [x] `yarn generate` produces `out/parity-cases.json` from real Tasks code only.
 - [x] Generator unit-tested (`yarn test`), developed red-green.
 - [x] Regeneration is deterministic (byte-identical on re-run).
-- [ ] ~20 cases covering, at minimum: parse of every emoji field (➕ 🛫 ⏳ 📅 ✅ ❌ 🔁 🏁 🆔 ⛔ and all 5 priorities);
+- [x] ~20 cases covering, at minimum: parse of every emoji field (➕ 🛫 ⏳ 📅 ✅ ❌ 🔁 🏁 🆔 ⛔ and all 5 priorities);
       serialize-roundtrip field order; toggle done/undone; set-status to `-`, `/`, ` `;
       global filter present/absent; recurring daily/weekly/monthly; `recurrenceOnNextLine` true/false.
-- [ ] Each case id follows the naming convention; descriptions say what is proven.
-- [ ] A `yarn check` (generate to memory, diff against committed goldens, non-zero exit on drift) so staleness is detectable. Needed by P4; cheap now.
-- [ ] Tagged release of this repo (e.g. `goldens-v1`) that P2 can pin to.
+- [x] Each case id follows the naming convention; descriptions say what is proven.
+- [x] `yarn check-goldens` (generate to memory, diff against committed goldens, non-zero exit on drift). `yarn check` is a yarn builtin.
+- [x] ~~Tagged release~~ VaultMate pins goldens by commit SHA instead (DECISIONS 2026-12-12 #6).
 
 ## P2: Dart consumer test in the VaultMate fork ⬜
 

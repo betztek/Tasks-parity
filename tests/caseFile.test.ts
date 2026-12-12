@@ -23,8 +23,38 @@ describe('parseCaseFile', () => {
         ['toggle with two lines', { ...valid, operation: 'toggle', input: { lines: ['a', 'b'] } }, /exactly one/],
         ['set-status without symbol', { ...valid, operation: 'set-status' }, /newStatusSymbol/],
         ['unknown setting', { ...valid, settings: { globalFiltre: '#task' } }, /globalFiltre/],
+        ['edit without edits', { ...valid, operation: 'edit' }, /edits/],
+        ['edit with unknown field', { ...valid, operation: 'edit', input: { lines: ['- [ ] a'], edits: { due: 'x' } } }, /due/],
+        ['edit with bad date', { ...valid, operation: 'edit', input: { lines: ['- [ ] a'], edits: { dueDate: '20/11/2026' } } }, /dueDate/],
+        ['edits on another operation', { ...valid, input: { lines: ['- [ ] a'], edits: {} } }, /edits/],
+        ['bad custom status', { ...valid, settings: { customStatuses: [['?', 'Q']] } }, /customStatuses/],
+        ['bad custom status type', { ...valid, settings: { customStatuses: [['?', 'Q', ' ', 'WEIRD']] } }, /customStatuses/],
     ])('rejects %s', (_name, bad, message) => {
         expect(() => parseCaseFile({ cases: [bad] }, 'x.json')).toThrow(message);
+    });
+
+    it('accepts an edit case with every editable field', () => {
+        const edits = {
+            description: 'x',
+            status: 'x',
+            priority: 'high',
+            recurrenceRule: 'every day',
+            onCompletion: 'delete',
+            createdDate: '2026-01-01',
+            startDate: '',
+            scheduledDate: '2026-01-02',
+            dueDate: '2026-01-03',
+            doneDate: '',
+            cancelledDate: '',
+        };
+        const [c] = parseCaseFile({ cases: [{ ...valid, operation: 'edit', input: { lines: [''], edits } }] }, 'x.json');
+        expect(c.input.edits).toEqual(edits);
+    });
+
+    it('accepts custom statuses', () => {
+        const customStatuses = [['?', 'Question', ' ', 'TODO']];
+        const [c] = parseCaseFile({ cases: [{ ...valid, settings: { customStatuses } }] }, 'x.json');
+        expect(c.settings.customStatuses).toEqual(customStatuses);
     });
 
     it('names the file in errors', () => {

@@ -1,0 +1,310 @@
+{
+  "cases": [
+    {
+      "id": "roundtrip-every-field-shuffled",
+      "description": "A task with every field in shuffled order re-serialises in Tasks' canonical order.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task All ✅ 2026-11-06 🆔 abc ⛔ def ❌ 2026-11-05 📅 2026-11-04 ⏳ 2026-11-03 🛫 2026-11-02 ➕ 2026-11-01 🏁 keep 🔁 every day ⏫ ^blk"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-canonical-unchanged",
+      "description": "A canonical line survives a roundtrip byte for byte.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Canonical #tag 🆔 abc ⛔ def ⏫ 🔁 every week 🏁 delete ➕ 2026-11-01 🛫 2026-11-02 ⏳ 2026-11-03 📅 2026-11-04 ❌ 2026-11-05 ✅ 2026-11-06 ^blk"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-global-filter-position-kept",
+      "description": "The global filter stays where the user wrote it (start, middle or end).",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task At start",
+          "- [ ] In #task middle",
+          "- [ ] At end #task"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-tags-mixed-with-fields",
+      "description": "Tags between fields move to the end of the description, before the fields.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mixed #one 📅 2026-11-20 #two ⏳ 2026-11-18 #three"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-list-markers-and-indentation",
+      "description": "List marker and indentation are preserved.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "  * [ ] #task star 📅 2026-11-20",
+          "\t+ [x] #task plus ✅ 2026-11-14",
+          "> 3. [ ] #task numbered in quote",
+          ">> 4) [/] #task numbered paren"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-hard-break-spaces",
+      "description": "Two or more trailing spaces are a Markdown hard break and are kept; one is dropped.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task two  ",
+          "- [ ] #task three   ",
+          "- [ ] #task one ",
+          "- [ ] #task due 📅 2026-11-20  "
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-alternate-emojis-canonicalised",
+      "description": "Alternate emojis (📆 🗓 ⌛) and variation selectors are rewritten to the canonical emoji.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task a 📆 2026-11-20",
+          "- [ ] #task b 🗓 2026-11-20",
+          "- [ ] #task c ⌛ 2026-11-20",
+          "- [ ] #task d 📅️ 2026-11-20 ⏫️"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-tight-date-gets-space",
+      "description": "A date written without a space after the emoji is written back with one.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Tight 📅2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-recurrence-normalised",
+      "description": "Recurrence rule text is rewritten in Tasks' normalised form.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task r1 🔁 every 1 day 📅 2026-11-20",
+          "- [ ] #task r2 🔁 Every Week On Monday 📅 2026-11-20",
+          "- [ ] #task r3 🔁 every 2 weeks on friday and monday 📅 2026-11-20",
+          "- [ ] #task r4 🔁 every month on the 15th and 1st 📅 2026-11-20",
+          "- [ ] #task r5 🔁 every weekdays 📅 2026-11-20",
+          "- [ ] #task r6 🔁 every week when done 📅 2026-11-20",
+          "- [ ] #task r7 🔁 every 3 months on the last day 📅 2026-11-20",
+          "- [ ] #task r8 🔁 every year in March on the 2nd 📅 2026-11-20",
+          "- [ ] #task r9 🔁 every month on the last Friday 📅 2026-11-20",
+          "- [ ] #task r10 🔁 every month on the 2nd Tuesday 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-invalid-recurrence-dropped",
+      "description": "An invalid recurrence rule disappears from the written line.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task bad rule 🔁 every two days 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-non-tasks-unchanged",
+      "description": "Non-task lines (and checkboxes without the global filter) pass through unchanged.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "plain text",
+          "- [ ] no filter ⏫ 📅 2026-11-20",
+          "- list item",
+          "",
+          "  "
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-unknown-status-kept",
+      "description": "Unknown status symbols are written back unchanged.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [X] #task capital",
+          "- [>] #task forwarded 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-id-depends-normalised",
+      "description": "⛔ lists lose their spaces when written back.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Deps ⛔ a1, b2 ,c3"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-on-completion-normalised",
+      "description": "🏁 values are lower-cased; an unknown action is dropped.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Keep 🏁 KEEP",
+          "- [ ] #task Other 🏁 archive 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-duplicate-field",
+      "description": "Duplicate trailing field: both are consumed, the earlier date is written once.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Twice 📅 2026-11-20 📅 2026-11-21"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-text-after-field",
+      "description": "A field followed by text is not a field and is not moved.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Due then text 📅 2026-11-20 and more ⏫"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-reminder-time-kept",
+      "description": "(@HH:mm), a leading time, and a time after the date are all kept as description text.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Meeting (@10:30) ⏳ 2026-11-20",
+          "- [ ] #task 09:15 Standup ⏳ 2026-11-20 ⏫",
+          "- [ ] #task Time after date ⏳ 2026-11-20 10:00"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-extra-spaces",
+      "description": "Runs of spaces inside the description are kept; spaces around fields are normalised.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ]   #task  double  spaced   📅   2026-11-20   ⏫"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-no-global-filter",
+      "description": "Without a global filter, every checkbox line is re-serialised.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "input": {
+        "lines": [
+          "- [ ] Any 📅 2026-11-20 ⏫",
+          "- [x] Done ✅ 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-invalid-date",
+      "description": "How an impossible date is written back.",
+      "operation": "serialize-roundtrip",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Bad date 📅 2026-02-30"
+        ]
+      }
+    }
+  ]
+}

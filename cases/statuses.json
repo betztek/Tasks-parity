@@ -1,0 +1,676 @@
+{
+  "cases": [
+    {
+      "id": "set-status-todo-to-done",
+      "description": "Set status [ ] to [x]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-todo-to-in-progress",
+      "description": "Set status [ ] to [/]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": "/"
+      }
+    },
+    {
+      "id": "set-status-todo-to-cancelled",
+      "description": "Set status [ ] to [-]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "set-status-done-to-todo",
+      "description": "Set status [x] to [ ]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": " "
+      }
+    },
+    {
+      "id": "set-status-done-to-in-progress",
+      "description": "Set status [x] to [/]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": "/"
+      }
+    },
+    {
+      "id": "set-status-done-to-cancelled",
+      "description": "Set status [x] to [-]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Status change 📅 2026-11-20 ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "set-status-in-progress-to-todo",
+      "description": "Set status [/] to [ ]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": " "
+      }
+    },
+    {
+      "id": "set-status-in-progress-to-done",
+      "description": "Set status [/] to [x]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-in-progress-to-cancelled",
+      "description": "Set status [/] to [-]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task Status change 📅 2026-11-20"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "set-status-cancelled-to-todo",
+      "description": "Set status [-] to [ ]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-01"
+        ],
+        "newStatusSymbol": " "
+      }
+    },
+    {
+      "id": "set-status-cancelled-to-done",
+      "description": "Set status [-] to [x]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-01"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-cancelled-to-in-progress",
+      "description": "Set status [-] to [/]: done/cancelled dates added or removed as Tasks does.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [-] #task Status change 📅 2026-11-20 ❌ 2026-11-01"
+        ],
+        "newStatusSymbol": "/"
+      }
+    },
+    {
+      "id": "set-status-same-status",
+      "description": "Setting the same status changes nothing.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Already done ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-done-keeps-existing-done-date",
+      "description": "Done to done (same type, other symbol) keeps the existing done date.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "d",
+            "Also done",
+            " ",
+            "DONE"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Done ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": "d"
+      }
+    },
+    {
+      "id": "set-status-unknown-symbol",
+      "description": "Setting an unknown symbol makes an Unknown TODO status; any done date is removed.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [x] #task Was done ✅ 2026-11-01"
+        ],
+        "newStatusSymbol": "?"
+      }
+    },
+    {
+      "id": "set-status-done-no-done-date-setting",
+      "description": "With setDoneDate off, completing adds no ✅.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setDoneDate": false
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task No date"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-cancel-no-cancelled-date-setting",
+      "description": "With setCancelledDate off, cancelling adds no ❌.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "setCancelledDate": false
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task No date"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "set-status-cancel-recurring",
+      "description": "Cancelling a recurring task creates no next occurrence.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 🔁 every day 📅 2026-11-14"
+        ],
+        "newStatusSymbol": "-"
+      }
+    },
+    {
+      "id": "set-status-done-recurring",
+      "description": "Setting a recurring task to done creates the next occurrence.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Rec 🔁 every day 📅 2026-11-14"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-in-progress-recurring",
+      "description": "In progress to done on a recurring task creates the next occurrence (status back to todo).",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [/] #task Rec 🔁 every day 📅 2026-11-14"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-not-a-task",
+      "description": "set-status on a line without the global filter leaves it unchanged.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] no filter"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "parse-custom-statuses",
+      "description": "Custom statuses get their configured names, types and next symbols.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [?] #task question",
+          "- [>] #task forwarded",
+          "- [!] #task important",
+          "- [~] #task non task",
+          "- [D] #task done alt",
+          "- [T] #task todo alt"
+        ]
+      }
+    },
+    {
+      "id": "toggle-custom-status-question",
+      "description": "A custom TODO status toggles to its next symbol x.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [?] #task question"
+        ]
+      }
+    },
+    {
+      "id": "toggle-custom-status-on-hold",
+      "description": "An ON_HOLD status toggles to x with a done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [>] #task forwarded"
+        ]
+      }
+    },
+    {
+      "id": "toggle-custom-status-non-task",
+      "description": "A NON_TASK status toggles to its next symbol (space): not done, so no done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [~] #task non task"
+        ]
+      }
+    },
+    {
+      "id": "toggle-custom-done-cycle-recurring",
+      "description": "Custom DONE/TODO pair D↔T: completing a recurring T task writes D, next occurrence T.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [T] #task alt cycle 🔁 every day 📅 2026-11-14"
+        ]
+      }
+    },
+    {
+      "id": "toggle-custom-done-to-custom-todo",
+      "description": "Toggling D (DONE) goes to T (TODO) and removes the done date.",
+      "operation": "toggle",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task",
+        "customStatuses": [
+          [
+            "?",
+            "Question",
+            "x",
+            "TODO"
+          ],
+          [
+            ">",
+            "Forwarded",
+            "x",
+            "ON_HOLD"
+          ],
+          [
+            "!",
+            "Important",
+            "x",
+            "TODO"
+          ],
+          [
+            "~",
+            "Non task",
+            " ",
+            "NON_TASK"
+          ],
+          [
+            "D",
+            "Done alt",
+            "T",
+            "DONE"
+          ],
+          [
+            "T",
+            "Todo alt",
+            "D",
+            "TODO"
+          ]
+        ]
+      },
+      "input": {
+        "lines": [
+          "- [D] #task alt done ✅ 2026-11-01"
+        ]
+      }
+    },
+    {
+      "id": "set-status-done-on-completion-delete",
+      "description": "Completing a 🏁 delete task through the status API (what a checkbox click does): no lines remain.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Gone 🏁 delete 📅 2026-11-14"
+        ],
+        "newStatusSymbol": "x"
+      }
+    },
+    {
+      "id": "set-status-done-recurring-on-completion-delete",
+      "description": "Completing a recurring 🏁 delete task: only the next occurrence remains.",
+      "operation": "set-status",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Gone 🔁 every day 🏁 delete 📅 2026-11-14"
+        ],
+        "newStatusSymbol": "x"
+      }
+    }
+  ]
+}

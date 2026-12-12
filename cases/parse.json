@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "id": "parse-every-emoji-field",
+      "description": "Every Tasks emoji field in canonical order parses into its own field.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Everything 🆔 abc123 ⛔ def456 ⏫ 🔁 every day 🏁 delete ➕ 2026-11-01 🛫 2026-11-02 ⏳ 2026-11-03 📅 2026-11-04 ❌ 2026-11-05 ✅ 2026-11-06 ^blk1"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-highest",
+      "description": "Priority 🔺 parses as highest.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio 🔺"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-high",
+      "description": "Priority ⏫ parses as high.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio ⏫"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-medium",
+      "description": "Priority 🔼 parses as medium.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio 🔼"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-low",
+      "description": "Priority 🔽 parses as low.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio 🔽"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-lowest",
+      "description": "Priority ⏬ parses as lowest.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Prio ⏬"
+        ]
+      }
+    },
+    {
+      "id": "parse-priority-none",
+      "description": "A task without a priority emoji has priority none.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task No prio"
+        ]
+      }
+    },
+    {
+      "id": "parse-alternate-date-emojis",
+      "description": "Tasks also accepts 📆 and 🗓 for due and ⌛ for scheduled; they parse as due and scheduled.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Alt due 📆 2026-11-20",
+          "- [ ] #task Alt due2 🗓 2026-11-21",
+          "- [ ] #task Alt sched ⌛ 2026-11-22"
+        ]
+      }
+    },
+    {
+      "id": "parse-variation-selector",
+      "description": "Emojis followed by the U+FE0F variation selector still parse.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task VS16 due 📅️ 2026-11-20",
+          "- [ ] #task VS16 prio ⏫️"
+        ]
+      }
+    },
+    {
+      "id": "parse-no-space-after-emoji",
+      "description": "A date field with no space between emoji and date still parses.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Tight 📅2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-fields-any-order",
+      "description": "Fields in non-canonical order all parse, because Tasks strips fields from the end in any order.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Shuffled ✅ 2026-11-06 📅 2026-11-04 ⏫ ➕ 2026-11-01 ⏳ 2026-11-03 🛫 2026-11-02"
+        ]
+      }
+    },
+    {
+      "id": "parse-text-after-field-stops-parsing",
+      "description": "Text after a date field stops field parsing: the field becomes part of the description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Due then text 📅 2026-11-20 and more words"
+        ]
+      }
+    },
+    {
+      "id": "parse-tags-mixed-with-fields",
+      "description": "Tags between fields are kept in the description, moved after the remaining text.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Mixed #one 📅 2026-11-20 #two ⏳ 2026-11-18 #three"
+        ]
+      }
+    },
+    {
+      "id": "parse-duplicate-field-first-wins",
+      "description": "When a field appears twice at the end, both are consumed and the earlier one wins.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Twice 📅 2026-11-20 📅 2026-11-21"
+        ]
+      }
+    },
+    {
+      "id": "parse-invalid-date",
+      "description": "An impossible date (Feb 30) still matches the date regex; shows how Tasks represents it.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Bad date 📅 2026-02-30"
+        ]
+      }
+    },
+    {
+      "id": "parse-list-markers",
+      "description": "Tasks accepts -, *, + and numbered (1. and 1)) list markers.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task dash",
+          "* [ ] #task star",
+          "+ [ ] #task plus",
+          "1. [ ] #task numbered dot",
+          "12) [ ] #task numbered paren"
+        ]
+      }
+    },
+    {
+      "id": "parse-indentation",
+      "description": "Indentation (spaces, tabs, blockquote and callout markers) is captured.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "    - [ ] #task four spaces",
+          "\t- [ ] #task one tab",
+          "> - [ ] #task blockquote",
+          "> > - [ ] #task nested quote",
+          ">\t- [ ] #task quote tab"
+        ]
+      }
+    },
+    {
+      "id": "parse-statuses-default",
+      "description": "The four default status symbols and their names, types and next symbols.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task todo",
+          "- [x] #task done",
+          "- [/] #task in progress",
+          "- [-] #task cancelled"
+        ]
+      }
+    },
+    {
+      "id": "parse-statuses-unknown",
+      "description": "Unknown symbols (including capital X) are Unknown TODO statuses whose next symbol is x.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [X] #task capital x",
+          "- [>] #task forwarded",
+          "- [?] #task question",
+          "- [!] #task important"
+        ]
+      }
+    },
+    {
+      "id": "parse-non-task-lines",
+      "description": "Lines that are not tasks under Tasks' task regex parse as null.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "plain text #task",
+          "- list item #task",
+          "- [] #task empty brackets",
+          "-[ ] #task no space",
+          "- [ ]#task no space after",
+          "## heading #task",
+          "- [  ] #task two spaces"
+        ]
+      }
+    },
+    {
+      "id": "parse-checkbox-multiple-spaces-after-marker",
+      "description": "Several spaces between list marker and checkbox are allowed.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "-   [ ] #task wide"
+        ]
+      }
+    },
+    {
+      "id": "parse-block-link",
+      "description": "A trailing ^block-id is stored as blockLink, not description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task With block 📅 2026-11-20 ^abc-123",
+          "- [ ] #task Block not at end ^abc then text"
+        ]
+      }
+    },
+    {
+      "id": "parse-id-and-depends-on",
+      "description": "🆔 and ⛔ (comma list with spaces) parse.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Has id 🆔 a1b2c3",
+          "- [ ] #task Depends ⛔ a1b2c3, d4e5f6,g7"
+        ]
+      }
+    },
+    {
+      "id": "parse-on-completion",
+      "description": "🏁 delete and keep parse; case is ignored; an unknown action parses as empty.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Del 🏁 delete",
+          "- [ ] #task Keep 🏁 KEEP",
+          "- [ ] #task Other 🏁 archive"
+        ]
+      }
+    },
+    {
+      "id": "parse-hashtag-rules",
+      "description": "Which #words Tasks treats as tags (URLs, punctuation, nested tags, numbers).",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Tags #simple #nested/tag #with-dash #with_underscore #123 http://x.org/a#frag #end, #a.b #ü-umlaut"
+        ]
+      }
+    },
+    {
+      "id": "parse-hard-break-spaces",
+      "description": "Trailing spaces are not part of the description.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task two trailing  ",
+          "- [ ] #task one trailing "
+        ]
+      }
+    },
+    {
+      "id": "parse-empty-description",
+      "description": "A task with only fields has an empty description apart from the filter.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task 📅 2026-11-20",
+          "- [ ] 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-recurrence-text-normalised",
+      "description": "Recurrence rules are stored as Tasks' normalised rule text.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task r1 🔁 every 1 day 📅 2026-11-20",
+          "- [ ] #task r2 🔁 Every Week On Monday 📅 2026-11-20",
+          "- [ ] #task r3 🔁 every 2 weeks on friday and monday 📅 2026-11-20",
+          "- [ ] #task r4 🔁 every month on the 1st and 15th 📅 2026-11-20",
+          "- [ ] #task r5 🔁 every weekday 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-recurrence-invalid",
+      "description": "An unparseable recurrence rule is dropped from the task (and from the description).",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task bad rule 🔁 every two days 📅 2026-11-20",
+          "- [ ] #task not rule 🔁 sometimes 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-recurrence-without-date",
+      "description": "A recurrence rule with no date still parses.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task no date 🔁 every week"
+        ]
+      }
+    },
+    {
+      "id": "parse-no-global-filter-setting",
+      "description": "Without a global filter every checkbox line is a task and #task is an ordinary tag.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "input": {
+        "lines": [
+          "- [ ] #task Tagged",
+          "- [ ] Untagged 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-unicode-description",
+      "description": "Emoji and non-Latin text in the description are kept.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Café ☕ 日本語 🎉 📅 2026-11-20"
+        ]
+      }
+    },
+    {
+      "id": "parse-dataview-fields-in-emoji-format",
+      "description": "In emoji format, Dataview-style [due:: ...] fields are plain description text.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Dataview style [due:: 2026-11-20]"
+        ]
+      }
+    },
+    {
+      "id": "parse-reminder-time-in-description",
+      "description": "A Reminder-plugin time (@HH:mm) and a leading HH:mm are plain description text to Tasks.",
+      "operation": "parse",
+      "today": "2026-11-14",
+      "settings": {
+        "globalFilter": "#task"
+      },
+      "input": {
+        "lines": [
+          "- [ ] #task Meeting (@10:30) ⏳ 2026-11-20",
+          "- [ ] #task 09:15 Standup ⏳ 2026-11-20",
+          "- [ ] #task Time after date ⏳ 2026-11-20 10:00"
+        ]
+      }
+    }
+  ]
+}
