@@ -28,7 +28,7 @@ cases/*.json ──► yarn generate ──► out/parity-cases.json ──copy�
 
 | Path | What |
 |---|---|
-| `vendor/obsidian-tasks/` | Upstream Tasks, git submodule pinned to a **release tag** (currently 8.6.0). Never edited. |
+| `vendor/obsidian-tasks/` | Upstream Tasks, git submodule pinned to a **release tag** (currently 8.7.0). Never edited. |
 | `cases/*.json` | Case inputs. Format: [docs/CASE-FORMAT.md](docs/CASE-FORMAT.md). |
 | `out/parity-cases.json` | Generated goldens. Committed. Never hand-edited. |
 | `generator/` | Loads cases, runs them through Tasks, writes goldens. |

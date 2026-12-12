@@ -8,7 +8,7 @@ Status legend: ✅ done · 🟡 in progress · ⬜ not started
 
 ## P0: Docs, environment, submodule ✅
 
-- Submodule `vendor/obsidian-tasks` pinned to the latest release tag (8.6.0).
+- Submodule `vendor/obsidian-tasks` pinned to the latest release tag (8.7.0).
 - `setup.sh` (idempotent) + SessionStart hook; cloud environment `tasks-parity`
   with Flutter 3.44.7 in its setup script.
 - README, PLAN, CASE-FORMAT, CLAUDE.md.

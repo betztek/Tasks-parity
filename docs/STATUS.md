@@ -5,7 +5,7 @@ Updated: 2026-12-12
 ## Now
 
 Generator with 5 operations (`parse`, `serialize-roundtrip`, `toggle`, `set-status`, `edit`),
-custom statuses, 207 cases and goldens, pinned to Tasks 8.6.0. `yarn test` 38/38,
+custom statuses, 207 cases and goldens, pinned to Tasks 8.7.0 (matches the owner's fork, 8.7.0-jb.1). `yarn test` 39/39,
 `yarn typecheck` clean, `yarn check-goldens` up to date (2026-12-12). CI: `ci-ok` job in
 `.github/workflows/ci.yml`. Phases and open questions: `docs/PLAN.md`. Judgment calls made
 without the owner: `docs/DECISIONS.md`.
@@ -24,7 +24,6 @@ without the owner: `docs/DECISIONS.md`.
 - [ ] VaultMate consumes goldens by commit SHA (`test/parity/SOURCE`), no `goldens-v1` branch
       needed (DECISIONS 2026-12-12 #6).
 - [ ] More cases as VaultMate gaps show up (P3), e.g. query-independent behaviours VaultMate adds.
-- [ ] Bump the pin when the fork syncs to upstream 8.7.0 (out 2026-11-25).
 
 ## Blocked
 
@@ -41,6 +40,7 @@ without the owner: `docs/DECISIONS.md`.
 
 ## Done (recent)
 
+- 2026-12-12 Pin bumped 8.6.0 -> 8.7.0 (fork synced, 8.7.0-jb.1); all case goldens unchanged.
 - 2026-12-12 Generator: `edit` operation (Tasks' Create or edit task modal), `customStatuses`
   setting, `yarn check-goldens`; 204 new cases (parse, serialize, global filter, statuses,
   toggle, recurrence, edit, dataview); CI with `ci-ok`.
